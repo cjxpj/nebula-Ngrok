@@ -1,0 +1,7 @@
+{
+  "title": "Ngrok",
+  "icon": "Cloudy",
+  "group": "设置",
+  "order": 11,
+  "page": "index.html"
+}
