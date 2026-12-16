@@ -2,7 +2,7 @@
 
 **完全由词库实现**——`协议/` 用引擎的通用套接字原语（`创建TLS连接` / `创建TCP连接` + 字节操作）实现 muxado 帧、Auth/Bind JSON RPC 与 HTTP 字节转发，不依赖外部 `ngrok` 可执行，也不需要引擎内置 ngrok 代码。
 
-- 版本：3.1.0
+- 版本：3.1.1
 - 地址：`github.com/cjxpj/nebula-Ngrok`
 
 ## 引入
@@ -41,7 +41,7 @@ $引入 Ngrok$
 | `main.n` | 模块状态、规范地址、事件登记、常驻守护入口 |
 | `协议.n` | TLS 连接、muxado 帧、Auth/Bind RPC、心跳、窗口回补、HTTP 字节双向转发 |
 | `隧道.n` | 隧道启动 / 停止 / 重连 |
-| `管理面板/配置/面板.n` | `get_ngrok` / `save_ngrok`（面板事件） |
+| `注册管理面板.n` | `get_ngrok` / `save_ngrok`（面板事件，同包合并，`main.n` 用函数指针监听） |
 | `资源/ngrok.ca.crt` | ngrok 私有根 CA（TLS 校验用） |
 
 隧道把 ngrok 入站连接按字节双向转发到核心服务器，HTTP/1.1 keep-alive 与 WebSocket 升级均可透传。
