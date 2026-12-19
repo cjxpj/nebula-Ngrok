@@ -1,22 +1,22 @@
 <link rel="stylesheet" href="./style.css">
 <div class="form">
-  <div class="field row">
-    <div class="ctrl"><span id="state" class="badge">未运行</span></div>
-    <div class="ctrl"><label class="switch"><input id="open" type="checkbox"><span class="slider"></span></label></div>
+  <div class="nb-field row">
+    <div class="ctrl"><span id="state" class="nb-badge">未运行</span></div>
+    <div class="ctrl"><label class="nb-switch"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span></span></label></div>
   </div>
-  <div class="field">
+  <div class="nb-field">
     <label>Ngrok 密钥</label>
     <div class="ctrl"><input id="token" type="password" placeholder="ngrok authtoken" autocomplete="off"></div>
   </div>
-  <div class="field">
+  <div class="nb-field">
     <label>绑定域名</label>
     <div class="ctrl"><input id="domain" type="text" placeholder="example.ngrok.app（留空使用随机域名）"></div>
   </div>
   <div class="actions">
-    <button id="save" class="btn primary" type="button">保存配置</button>
+    <button id="save" class="nb-btn nb-btn-primary" type="button">保存配置</button>
   </div>
 </div>
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 <script>
 (async function () {
   const nebula = await window.__nebulaReady
@@ -26,7 +26,7 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
@@ -40,7 +40,7 @@
       const on = Boolean(data.connected)
       const st = $('state')
       st.textContent = on ? '运行中' : '未运行'
-      st.className = 'badge' + (on ? ' on' : '')
+      st.className = 'nb-badge' + (on ? ' on' : '')
     } catch (e) {
       toast('加载失败：' + (e?.message || e), true)
     }

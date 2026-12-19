@@ -2,7 +2,7 @@
 
 **完全由词库实现**——`协议/` 用引擎的通用套接字原语（`创建TLS连接` / `创建TCP连接` + 字节操作）实现 muxado 帧、Auth/Bind JSON RPC 与 HTTP 字节转发，不依赖外部 `ngrok` 可执行，也不需要引擎内置 ngrok 代码。
 
-- 版本：3.1.12
+- 版本：3.1.13
 - 地址：`github.com/cjxpj/nebula-Ngrok`
 
 ## 引入
